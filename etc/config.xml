@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_log_db_cleaner>
+            <general>
+                <enabled>0</enabled>
+                <time_budget_seconds>120</time_budget_seconds>
+                <cron_expr>30 3 * * *</cron_expr>
+            </general>
+            <report_event>
+                <enabled>0</enabled>
+                <keep_days>90</keep_days>
+            </report_event>
+            <report_viewed_product_index>
+                <enabled>0</enabled>
+                <keep_days>90</keep_days>
+            </report_viewed_product_index>
+            <report_compared_product_index>
+                <enabled>0</enabled>
+                <keep_days>90</keep_days>
+            </report_compared_product_index>
+            <log_files>
+                <enabled>0</enabled>
+                <keep_days>30</keep_days>
+                <max_mb>100</max_mb>
+            </log_files>
+        </mconnect_log_db_cleaner>
+    </default>
+</config>

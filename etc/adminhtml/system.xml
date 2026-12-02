@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="mconnect" translate="label" sortOrder="900">
+            <label>M-Connect Media</label>
+        </tab>
+        <section id="mconnect_log_db_cleaner" translate="label" sortOrder="60" showInDefault="1">
+            <label>Log and DB Cleaner</label>
+            <tab>mconnect</tab>
+            <resource>Mconnect_LogDbCleaner::config</resource>
+            <group id="general" translate="label comment" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <comment>Run "bin/magento mconnect:cleanup" first. It is a dry run and shows what each target would remove. Take a database backup before the first real cleanup.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enable Daily Cron Cleanup</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When No, the cron job does nothing. The CLI command works either way.</comment>
+                </field>
+                <field id="cron_expr" translate="label comment" type="text" sortOrder="20" showInDefault="1">
+                    <label>Cron Schedule</label>
+                    <backend_model>Mconnect\LogDbCleaner\Model\Config\Backend\CronExpr</backend_model>
+                    <comment>Cron expression in the store's configured timezone. Default 30 3 * * * (03:30 every day).</comment>
+                </field>
+                <field id="time_budget_seconds" translate="label comment" type="text" sortOrder="30" showInDefault="1">
+                    <label>Time Budget per Run (seconds)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A run stops deleting after this many seconds. The next run continues where it stopped.</comment>
+                </field>
+            </group>
+            <group id="report_event" translate="label" sortOrder="20" showInDefault="1">
+                <label>Report Events (report_event)</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Deletes rows older than Keep Days by logged_at. Magento itself only removes guest rows of visitors that no longer exist.</comment>
+                </field>
+                <field id="keep_days" translate="label" type="text" sortOrder="20" showInDefault="1">
+                    <label>Keep Days</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+            <group id="report_viewed_product_index" translate="label" sortOrder="30" showInDefault="1">
+                <label>Recently Viewed Products (report_viewed_product_index)</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Deletes rows older than Keep Days by added_at, for guests and customers.</comment>
+                </field>
+                <field id="keep_days" translate="label" type="text" sortOrder="20" showInDefault="1">
+                    <label>Keep Days</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+            <group id="report_compared_product_index" translate="label" sortOrder="40" showInDefault="1">
+                <label>Recently Compared Products (report_compared_product_index)</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Deletes rows older than Keep Days by added_at, for guests and customers.</comment>
+                </field>
+                <field id="keep_days" translate="label" type="text" sortOrder="20" showInDefault="1">
+                    <label>Keep Days</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+            <group id="log_files" translate="label" sortOrder="50" showInDefault="1">
+                <label>Log Files (var/log)</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Gzips and empties *.log files larger than Max Size. Keep Days applies to the .log.gz archives this module creates.</comment>
+                </field>
+                <field id="keep_days" translate="label" type="text" sortOrder="20" showInDefault="1">
+                    <label>Keep Days</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="max_mb" translate="label" type="text" sortOrder="30" showInDefault="1">
+                    <label>Max Log File Size (MB)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

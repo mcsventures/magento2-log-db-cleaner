@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\LogDbCleaner\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/log_db_cleaner.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\LogDbCleaner\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">log_db_cleaner</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\LogDbCleaner\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Mconnect\LogDbCleaner\Model\TargetPool">
+        <arguments>
+            <argument name="targets" xsi:type="array">
+                <item name="report_event" xsi:type="object">Mconnect\LogDbCleaner\Model\Target\ReportEvent</item>
+                <item name="report_viewed_product_index" xsi:type="object">Mconnect\LogDbCleaner\Model\Target\ViewedProductIndex</item>
+                <item name="report_compared_product_index" xsi:type="object">Mconnect\LogDbCleaner\Model\Target\ComparedProductIndex</item>
+                <item name="log_files" xsi:type="object">Mconnect\LogDbCleaner\Model\Target\LogFiles</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\LogDbCleaner\Model\Cleaner">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\LogDbCleaner\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\LogDbCleaner\Cron\Cleanup">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\LogDbCleaner\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\LogDbCleaner\Console\Command\CleanupCommand">
+        <arguments>
+            <argument name="targetPool" xsi:type="object">Mconnect\LogDbCleaner\Model\TargetPool\Proxy</argument>
+            <argument name="cleaner" xsi:type="object">Mconnect\LogDbCleaner\Model\Cleaner\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnectLogDbCleanerCleanup" xsi:type="object">Mconnect\LogDbCleaner\Console\Command\CleanupCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
