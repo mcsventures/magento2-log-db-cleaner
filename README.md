@@ -182,6 +182,8 @@ The module adds no database tables. Its settings stay in `core_config_data` unde
 
 M-Connect Media builds and maintains Magento 2 stores and extensions. If your database or server is slowing the store down, our team can find the cause and fix it. See our [Magento speed optimization](https://www.mconnectmedia.com/magento-speed-optimization) and [Magento support plans](https://www.mconnectmedia.com/magento-support-services), or [contact us](https://www.mconnectmedia.com/contact).
 
+If a third-party module keeps filling the database, a [Magento code audit](https://www.mconnectmedia.com/magento-code-audit) will name it and our [Magento module development](https://www.mconnectmedia.com/magento-module-development) team can fix it.
+
 ## More free extensions from M-Connect Media
 
 - Payflow Guard: [GitHub](https://github.com/mcsventures/magento2-payflow-guard), [product page](https://www.mconnectmedia.com/magento-2-payflow-guard.html)
