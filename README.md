@@ -127,6 +127,31 @@ With `--execute`, the command prints the rows or files removed per target and wh
 | Tested on | 2.4.8 and 2.4.9 |
 | PHP | 7.4 or later, with the zlib extension (needed only for the log file target) |
 
+<!-- mcm-screenshots:start -->
+## Video guide
+
+[![Log Db Cleaner for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
+## Screenshots
+
+![Log Db Cleaner for Magento 2: Pick what gets cleaned](docs/cleaner-settings.png)
+*Pick what gets cleaned* Each report table and the var/log folder has its own switch and keep-days value. Everything is off after install, and the daily cron job runs only when you turn it on.
+
+![Log Db Cleaner for Magento 2: A dry run shows what would go](docs/dry-run.png)
+*A dry run shows what would go* bin/magento mconnect:cleanup without options deletes nothing. It counts rows older than 90 days in each table and log files over the size limit, here 748 rows and debug.log.
+
+![Log Db Cleaner for Magento 2: Cleanup with --execute](docs/execute.png)
+*Cleanup with --execute* Adding --execute deletes the old rows in batches of 1,000 within a time budget, gzips debug.log, and writes a summary line per target to var/log/log_db_cleaner.log.
+
+![Log Db Cleaner for Magento 2: Rows and logs after cleanup](docs/after-cleanup.png)
+*Rows and logs after cleanup* The report tables keep only the last 90 days of rows, debug.log starts empty next to its gzip archive, and a second dry run finds nothing left to remove.
+
+![Log Db Cleaner for Magento 2, step by step](docs/flow.gif)
+
+<!-- mcm-screenshots:end -->
+
 ## Install with Composer
 
 ```bash
