@@ -53,7 +53,8 @@ If one of these tables is still large on your store, the usual cause is that Mag
 - It does not touch sub folders of `var/log` such as `var/log/debug`, or `.gz` files that do not match its own naming pattern.
 - Deleted rows cannot be brought back. Take a database backup before the first `--execute`.
 - Reports > Products > Views, the dashboard "Most Viewed Products" tab, and "Refresh Lifetime Statistics" for the Products Viewed report all read `report_event`. After a cleanup they only cover the days you keep. Already aggregated report data stays until you refresh lifetime statistics, so refresh recent statistics only, or set Keep Days to cover the history you need.
-- Customers lose items older than Keep Days from the recently viewed and compared widgets.
+- Magento's own Recently Viewed and Recently Compared widgets lose nothing. They read the shopper's browser storage, or `catalog_product_frontend_action` when "Synchronize widget products with backend storage" is on, and the module touches neither. Only a theme or extension that still uses the old `Magento_Reports` blocks loses items older than Keep Days.
+- In the Admin, the "Recently Viewed Products" and "Recently Compared Products" boxes on the Create New Order page read `report_event`. After a cleanup of that table they only cover the days you keep.
 - When the module rotates a log file, a line written in the instant between the copy and the truncate can be lost. If the server already rotates `var/log` with logrotate, leave the log target off.
 
 ## Settings
@@ -154,8 +155,9 @@ Click the image to watch the video guide (MP4).
 
 ## Install with Composer
 
+The module is on [Packagist](https://packagist.org/packages/mconnect/module-log-db-cleaner), so Composer finds it without extra settings.
+
 ```bash
-composer config repositories.magento2-log-db-cleaner vcs https://github.com/mcsventures/magento2-log-db-cleaner
 composer require mconnect/module-log-db-cleaner:^1.0
 bin/magento module:enable Mconnect_LogDbCleaner
 bin/magento setup:upgrade
